@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Smoky Effect - Slow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #2b2b2b;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: 'Bungee', cursive;
+            font-size: 6rem;
+            color: white;
+            display: flex;
+            cursor: default;
+        }
+
+        h1 span {
+            display: inline-block;
+            /* Transição lenta de 2 segundos para o efeito de fumaça */
+            transition: transform 2s, opacity 2s, filter 2s;
+            filter: blur(0px);
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* --- ESTADO: MOUSE EM CIMA (Letras viram fumaça e sobem) --- */
+        h1:hover span {
+            opacity: 0;
+            filter: blur(40px);
+            transform: translateY(-150px) rotate(30deg) scale(1.5);
+        }
+
+        /* Delays para sumir: da esquerda para a direita (S -> y) */
+        h1:hover span:nth-child(1) { transition-delay: 0.0s; }
+        h1:hover span:nth-child(2) { transition-delay: 0.2s; }
+        h1:hover span:nth-child(3) { transition-delay: 0.4s; }
+        h1:hover span:nth-child(4) { transition-delay: 0.6s; }
+        h1:hover span:nth-child(5) { transition-delay: 0.8s; }
+
+        /* --- ESTADO: MOUSE SAIU (Letras voltam do canto superior direito) --- */
+        /* Quando o mouse sai, redefinimos o ponto de partida do retorno */
+        h1 span {
+            /* Força a letra a "aparecer" vindo do canto superior direito */
+            transition: transform 1.5s ease-out, opacity 1.5s, filter 1.5s;
+        }
+
+        /* Delays para voltar: A primeira letra (S) volta primeiro */
+        h1 span:nth-child(1) { transition-delay: 0.0s; }
+        h1 span:nth-child(2) { transition-delay: 0.3s; }
+        h1 span:nth-child(3) { transition-delay: 0.6s; }
+        h1 span:nth-child(4) { transition-delay: 0.9s; }
+        h1 span:nth-child(5) { transition-delay: 1.2s; }
+
+        /* Posicionamento inicial invisível para simular a volta do canto direito */
+        /* (Isso só se aplica no frame zero do retorno) */
+        @keyframes returnFromCorner {
+            from {
+                transform: translate(500px, -500px);
+                opacity: 0;
+            }
+            to {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>
+        <span>S</span><span>m</span><span>o</span><span>k</span><span>y</span>
+    </h1>
+
+</body>
+</html>
